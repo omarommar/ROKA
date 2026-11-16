@@ -343,6 +343,51 @@ document.addEventListener("DOMContentLoaded", () => {
     get("birthdaySeconds").textContent = String(totalSeconds % 60).padStart(2, "0");
   }
 
+
+  // ROKA APOLOGY POPUP
+  const apologyPopup = document.getElementById("welcomeApology");
+  const apologyText = document.getElementById("welcomeApologyText");
+  const apologyMessages = [
+    "أنا عارف إنك زعلانة مني، ومش هقولك متزعليش... بس هقولك إن زعلك فارق معايا، وعايز أصلّح اللي حصل ❤️",
+    "يمكن معرفتش أعبّرلك صح عن قد إيه إنتِ غالية عندي، بس أنا آسف على كل لحظة ضايقتك فيها. 💗",
+    "مش داخل أبرر لنفسي، أنا داخل أقولك حقك عليا، ونفسي أسمعك وأفهم إيه اللي وجعك. 🥺",
+    "لو كان بإيدي أرجع أي لحظة زعلتك فيها وأتصرف أحسن، كنت عملت كده من غير تردد. 🌷",
+    "عارف إن كلمة آسف مش بتمسح الزعل، بس أتمنى تشوفي إني فعلًا عايز أصلّح غلطتي. ❤️",
+    "إنتِ مش مطالبة تبتسمي دلوقتي، خدي وقتك... بس متنسيش إن في حد نفسه يشوفك مبسوطة. 💞",
+    "كل اللي نفسي فيه إننا نتكلم بهدوء، أسمعك للآخر، وأفهم إزاي أكون أحسن معاكي. 💌",
+    "أنا مقدّر زعلك ومش هقلل منه، وحقك عليا لو حسستك في أي وقت إن مشاعرك مش مهمة. 💗",
+    "مش عايز أكسب نقاش وأخسرك زعلانة، عايز نفهم بعض ونحل اللي بينا سوا. 🌸",
+    "صباحك أو يومك يستاهل يبدأ بحاجة حلوة... وأتمنى رسالتي تكون بداية صلح بينا. ❤️",
+    "يمكن الكلام كتير، بس قصدي بسيط: أنا آسف، وإنتِ تستاهلي مني اهتمام وتقدير أكتر. 🥹",
+    "يا صاحبة أجمل حكاية، نفسي الصفحة دي تبدأ باعتذار صادق وابتسامة من قلبك. 💗"
+  ];
+
+  function showRandomApology() {
+    let previous = -1;
+    try {
+      previous = Number(localStorage.getItem("roka-apology-last"));
+    } catch (error) {}
+
+    let next = Math.floor(Math.random() * apologyMessages.length);
+    if (apologyMessages.length > 1 && next === previous) {
+      next = (next + 1 + Math.floor(Math.random() * (apologyMessages.length - 1))) % apologyMessages.length;
+    }
+
+    apologyText.textContent = apologyMessages[next];
+
+    try {
+      localStorage.setItem("roka-apology-last", String(next));
+    } catch (error) {}
+  }
+
+  showRandomApology();
+
+  document.getElementById("anotherApology")?.addEventListener("click", showRandomApology);
+
+  document.getElementById("closeApology")?.addEventListener("click", () => {
+    apologyPopup.hidden = true;
+  });
+
   updateBirthday();
   setInterval(updateBirthday, 1000);
 

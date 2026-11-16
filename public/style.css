@@ -438,3 +438,97 @@ header, main, footer {
   background:#ff2d91;color:#fff;text-decoration:none;
   font-weight:800;box-shadow:0 5px 22px #ff2d9155;
 }
+
+ 
+/* ROKA APOLOGY POPUP */
+.welcome-apology {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: radial-gradient(circle at center, #49102fdd, #080509f5 75%);
+  backdrop-filter: blur(9px);
+  animation: apologyFade .6s ease both;
+}
+
+.welcome-apology[hidden] {
+  display: none;
+}
+
+.apology-card {
+  width: min(100%, 440px);
+  padding: 30px 22px;
+  text-align: center;
+  border: 1px solid #ff65ad88;
+  border-radius: 28px;
+  background: linear-gradient(145deg, #260d20, #100910);
+  box-shadow: 0 0 45px #ff2d9144, inset 0 0 25px #ff65ad0d;
+  animation: apologyCardIn .7s ease both;
+}
+
+.apology-hearts {
+  font-size: 34px;
+  margin-bottom: 12px;
+  animation: apologyBeat 1.5s infinite;
+}
+
+.apology-small {
+  color: #ff8bc3;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.apology-card h2 {
+  color: #fff0f7;
+  font-size: 25px;
+  margin: 12px 0;
+}
+
+.apology-text {
+  color: #ffe0ef;
+  font-size: 17px;
+  line-height: 2.1;
+  min-height: 120px;
+  margin: 15px 0 22px;
+  animation: birthdayAppear .45s ease both;
+}
+
+.apology-card .pink-btn {
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.apology-close {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ff65ad88;
+  border-radius: 30px;
+  color: #ffe0ef;
+  background: #351027;
+  font: 700 15px Cairo, sans-serif;
+  cursor: pointer;
+}
+
+.apology-signature {
+  color: #ff8bc3;
+  margin: 18px 0 0;
+}
+
+@keyframes apologyFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes apologyCardIn {
+  from { opacity: 0; transform: translateY(25px) scale(.94); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes apologyBeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+}
+
