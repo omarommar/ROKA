@@ -1,0 +1,26 @@
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;
+  background:radial-gradient(ellipse at top,#35102c 0%,#160b17 48%,#090609 100%);
+  color:#fff;font-family:Arial,Tahoma,sans-serif;
+  padding:25px 15px 45px;overflow-x:hidden
+}
+.page{width:min(680px,100%);margin:auto;text-align:center;position:relative;z-index:1}
+.eyebrow{color:#ff83bd;letter-spacing:2px;font-size:12px;font-weight:bold}
+h1{font-size:clamp(30px,7vw,48px);color:#ff8fc4;line-height:1.5;margin:18px 0}
+.intro{color:#e8cbdc;line-height:2}
+.message,.countdown-box,.music-box{
+  margin:22px 0;padding:24px 20px;border:1px solid #ff72b633;
+  border-radius:22px;background:#ffffff0a;box-shadow:0 8px 30px #0004
+}
+.message span{color:#ff8fc4;font-weight:bold}
+.message p{line-height:2.1;color:#f5e8ef;margin-bottom:0}
+.countdown-box h2,.music-box h2{color:#ff9bc9}
+.countdown{font-size:clamp(22px,6vw,34px);font-weight:bold;color:#fff;margin:20px 0;direction:rtl}
+.small,.music-box p{color:#d9b9cc;line-height:1.8}
+audio{width:100%;margin-top:15px}
+.ending{font-size:22px;color:#ff9bc9;line-height:2;margin:35px 0}
+.back{display:inline-block;padding:13px 25px;border-radius:30px;
+background:#ff2d91;color:white;text-decoration:none;font-weight:bold}
+.hearts{position:fixed;inset:0;pointer-events:none;color:#ff70b5;
+opacity:.13;font-size:30px;word-spacing:25px;line-height:3;overflow:hidden}

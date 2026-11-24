@@ -116,6 +116,21 @@
 
 </main>
 <a class="next-fixed" href="/letter.html">التالي ♡</a>
+<a id="loveButton" class="love-fixed" href="/love.html" hidden>بحبك ♡</a>
+<script>
+(function () {
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Africa/Cairo",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).formatToParts(new Date());
+  const get = type => parts.find(p => p.type === type).value;
+  const today = get("year") + "-" + get("month") + "-" + get("day");
+  const button = document.getElementById("loveButton");
+  if (today < "2027-01-01") button.hidden = false;
+})();
+</script>
 
 <footer>صُنعت بكل تفاصيلها لـ <b>𝕽𝕺𝕶𝕬</b> <span>♡</span></footer>
 <script src="/app.js"></script>
