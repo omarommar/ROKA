@@ -1,19 +1,22 @@
 const photos = [
-  ["https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=900","أجمل مكان هو المكان اللي بنكون فيه سوا ❤️"],
-  ["https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=900","كل خطوة جنبك حكاية جديدة."],
-  ["https://images.unsplash.com/photo-1529636798458-92182e662485?w=900","ضحكتك أحلى ذكرى في يومي."],
-  ["https://images.unsplash.com/photo-1519741497674-611481863552?w=900","نفسي كل لحظة حلوة نعيشها سوا."],
-  ["https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=900","إيدك في إيدي والدنيا كلها تهون."],
-  ["https://images.unsplash.com/photo-1532712938310-34cb3982ef74?w=900","في وجودك أبسط الأيام بتبقى مميزة."],
-  ["https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=900","حكايتنا أحلى من أي صورة."],
-  ["https://images.unsplash.com/photo-1523438885200-e635ba2c371e?w=900","كل ذكرى معاك تستاهل تتصور."],
-  ["https://images.unsplash.com/photo-1511895426328-dc8714191300?w=900","نفسي نفضل نضحك ونحلم سوا."],
-  ["https://images.unsplash.com/photo-1520857014576-2c4f4c972b57?w=900","أحلى الصدف هي اللي جمعتنا."],
-  ["https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?w=900","وجودك بيخلّي للحكاية طعم تاني."],
-  ["https://images.unsplash.com/photo-1511988617509-a57c8a288659?w=900","كل يوم معاك ذكرى تستاهل القلب."],
-  ["https://images.unsplash.com/photo-1529636798458-92182e662485?w=900","سوا حتى التفاصيل الصغيرة بتحلو."],
-  ["https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=900","أجمل صورة هي اللي بتجمعنا."],
-  ["https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=900","ويا رب تفضل حكايتنا مليانة ذكريات حلوة."]
+  ["/images/whatsapp-new/IMG-20261203-WA0029.jpg","أجمل الذكريات ♡"],
+  ["/images/whatsapp-new/IMG-20261203-WA0032.jpg","لحظة حلوة من حكايتنا ❤️"],
+  ["/images/whatsapp-new/IMG-20261203-WA0031.jpg","تفاصيل صغيرة غالية علينا."],
+  ["/images/whatsapp-new/IMG-20261203-WA0066.jpg","ذكرى تستاهل تفضل معانا."],
+  ["/images/whatsapp-new/IMG-20261203-WA0067.jpg","كل صورة وليها حكاية ♡"],
+  ["/images/whatsapp-new/IMG-20261203-WA0075.jpg","لحظة جميلة مبتتنسيش."],
+  ["/images/whatsapp-new/IMG-20261203-WA0071.jpg","من أجمل تفاصيل أيامنا."],
+  ["/images/whatsapp-new/IMG-20261203-WA0079.jpg","ذكرى جديدة في حكايتنا."],
+  ["/images/whatsapp-new/IMG-20261203-WA0069.jpg","أوقات حلوة تستاهل تتصور."],
+  ["/images/whatsapp-new/IMG-20261203-WA0073.jpg","كل تفصيلة ليها مكانة."],
+  ["/images/whatsapp-new/IMG-20261203-WA0077.jpg","صورة وراها ألف إحساس."],
+  ["/images/whatsapp-new/IMG-20261203-WA0068.jpg","والحكاية لسه مكملة ♡"]
+];
+
+const videos = [
+  ["/videos/whatsapp-new/VID-20261203-WA0035.mp4","ذكرى جميلة ♡"],
+  ["/videos/whatsapp-new/VID-20261203-WA0082.mp4","لحظة من حكايتنا ❤️"],
+  ["/videos/whatsapp-new/VID-20261203-WA0081.mp4","فيديو من ذكرياتنا."]
 ];
 
 const quotes = [
@@ -230,6 +233,24 @@ async function load() {
   photos.forEach((photo, i) => {
     gallery.append(makePhoto(photo[0], photo[1], i));
   });
+
+  const videoGrid = document.getElementById("videoGrid");
+  if (videoGrid) {
+    videoGrid.innerHTML = "";
+    videos.forEach(([url, caption]) => {
+      const card = document.createElement("article");
+      card.className = "video-card";
+      const video = document.createElement("video");
+      video.src = url;
+      video.controls = true;
+      video.playsInline = true;
+      video.preload = "metadata";
+      const title = document.createElement("p");
+      title.textContent = caption;
+      card.append(video, title);
+      videoGrid.append(card);
+    });
+  }
 
   const quoteBox = document.getElementById("quotes");
   quoteBox.innerHTML = "";

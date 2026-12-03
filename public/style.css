@@ -551,3 +551,31 @@ header, main, footer {
 @media(max-width:420px){
   .love-fixed{right:125px;padding:11px 15px;font-size:13px}
 }
+
+
+/* ROKA memories videos */
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 17px;
+  margin-top: 30px;
+}
+.video-card {
+  background: linear-gradient(145deg, #1c101b, #100a10);
+  border: 1px solid #ff2d913b;
+  border-radius: 19px;
+  overflow: hidden;
+  box-shadow: 0 10px 35px #0005;
+}
+.video-card video {
+  display: block;
+  width: 100%;
+  max-height: 420px;
+  background: #000;
+  object-fit: contain;
+}
+.video-card p {
+  color: #ffe0ef;
+  padding: 8px 14px 15px;
+  margin: 0;
+}
