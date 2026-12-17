@@ -11,12 +11,31 @@ const photos = [
   ["/images/whatsapp-new/IMG-20261203-WA0073.jpg","كل تفصيلة ليها مكانة."],
   ["/images/whatsapp-new/IMG-20261203-WA0077.jpg","صورة وراها ألف إحساس."],
   ["/images/whatsapp-new/IMG-20261203-WA0068.jpg","والحكاية لسه مكملة ♡"]
+  ["/images/whatsapp-20261217/IMG-20261217-WA0022.jpg","ذكرى جديدة من حكايتنا ❤️"],
+  ["/images/whatsapp-20261217/IMG-20261217-WA0023.jpg","تفصيلة حلوة مبتتنسيش ♡"],
+  ["/images/whatsapp-20261217/IMG-20261217-WA0024.jpg","أجمل اللحظات مع بعض."],
+  ["/images/whatsapp-20261217/IMG-20261217-WA0067.jpg","وذكرياتنا لسه بتكمل ❤️"],
 ];
 
 const videos = [
   ["/videos/whatsapp-new/VID-20261203-WA0035.mp4","ذكرى جميلة ♡"],
   ["/videos/whatsapp-new/VID-20261203-WA0082.mp4","لحظة من حكايتنا ❤️"],
   ["/videos/whatsapp-new/VID-20261203-WA0081.mp4","فيديو من ذكرياتنا."]
+  ["/videos/whatsapp-20261217/VID-20261217-WA0053.mp4","لحظة حلوة من أيامنا ♡"],
+  ["/videos/whatsapp-20261217/VID-20261217-WA0054.mp4","ذكرى غالية علينا ❤️"],
+  ["/videos/whatsapp-20261217/VID-20261217-WA0055.mp4","تفاصيل حكايتنا."],
+  ["/videos/whatsapp-20261217/VID-20261217-WA0056.mp4","لحظات تستاهل تتعاد ♡"],
+  ["/videos/whatsapp-20261217/VID-20261217-WA0057.mp4","من أجمل ذكرياتنا."],
+  ["/videos/whatsapp-20261217/VID-20261217-WA0058.mp4","حكاية جميلة ❤️"],
+  ["/videos/whatsapp-20261217/VID-20261217-WA0059.mp4","لحظة مخصوصة لينا."],
+  ["/videos/whatsapp-20261217/VID-20261217-WA0060.mp4","ذكرياتنا الحلوة ♡"],
+  ["/videos/whatsapp-20261217/VID-20261217-WA0061.mp4","كل لحظة وليها حكاية."],
+  ["/videos/whatsapp-20261217/VID-20261217-WA0062.mp4","أيام جميلة ❤️"],
+  ["/videos/whatsapp-20261217/VID-20261217-WA0063.mp4","تفاصيل صغيرة وغالية."],
+  ["/videos/whatsapp-20261217/VID-20261217-WA0064.mp4","ذكرى تفضل معانا ♡"],
+  ["/videos/whatsapp-20261217/VID-20261217-WA0065.mp4","والحكاية مكملة ❤️"],
+  ["/videos/whatsapp-20261217/VID-20261217-WA0066.mp4","لحظة من حكايتنا."],
+  ["/videos/whatsapp-20261217/VID-20261217-WA0068.mp4","أجمل الذكريات ♡"],
 ];
 
 const quotes = [
@@ -207,6 +226,131 @@ function initLoveEffects() {
   setInterval(updateLoveCounter, 1000);
 }
 
+
+// ROKA_MEDIA_VIEWER_V1
+let rokaViewerItems = [];
+let rokaViewerIndex = 0;
+let rokaViewerType = "photo";
+
+function setupRokaViewer() {
+  if (document.getElementById("rokaMediaViewer")) return;
+
+  const viewer = document.createElement("div");
+  viewer.id = "rokaMediaViewer";
+  viewer.className = "roka-media-viewer";
+  viewer.hidden = true;
+  viewer.setAttribute("role", "dialog");
+  viewer.setAttribute("aria-modal", "true");
+  viewer.setAttribute("aria-label", "عارض الذكريات");
+
+  const close = document.createElement("button");
+  close.className = "roka-viewer-close";
+  close.type = "button";
+  close.textContent = "×";
+  close.setAttribute("aria-label", "إغلاق");
+  close.addEventListener("click", closeRokaViewer);
+
+  const previous = document.createElement("button");
+  previous.className = "roka-viewer-nav roka-viewer-prev";
+  previous.type = "button";
+  previous.textContent = "‹";
+  previous.setAttribute("aria-label", "السابق");
+  previous.addEventListener("click", () => moveRokaViewer(-1));
+
+  const next = document.createElement("button");
+  next.className = "roka-viewer-nav roka-viewer-next";
+  next.type = "button";
+  next.textContent = "›";
+  next.setAttribute("aria-label", "التالي");
+  next.addEventListener("click", () => moveRokaViewer(1));
+
+  const stage = document.createElement("div");
+  stage.className = "roka-viewer-stage";
+  stage.id = "rokaViewerStage";
+
+  const caption = document.createElement("p");
+  caption.className = "roka-viewer-caption";
+  caption.id = "rokaViewerCaption";
+
+  viewer.append(close, previous, stage, next, caption);
+  viewer.addEventListener("click", event => {
+    if (event.target === viewer) closeRokaViewer();
+  });
+
+  document.body.append(viewer);
+
+  document.addEventListener("keydown", event => {
+    if (viewer.hidden) return;
+    if (event.key === "Escape") closeRokaViewer();
+    if (event.key === "ArrowRight") moveRokaViewer(-1);
+    if (event.key === "ArrowLeft") moveRokaViewer(1);
+  });
+}
+
+function openRokaViewer(type, index, items) {
+  setupRokaViewer();
+  rokaViewerType = type;
+  rokaViewerItems = items;
+  rokaViewerIndex = index;
+
+  const viewer = document.getElementById("rokaMediaViewer");
+  viewer.hidden = false;
+  document.body.style.overflow = "hidden";
+  renderRokaViewerItem();
+}
+
+function renderRokaViewerItem() {
+  const stage = document.getElementById("rokaViewerStage");
+  const caption = document.getElementById("rokaViewerCaption");
+  const item = rokaViewerItems[rokaViewerIndex];
+
+  if (!item) return;
+
+  stage.replaceChildren();
+
+  if (rokaViewerType === "photo") {
+    const img = document.createElement("img");
+    img.src = item.url;
+    img.alt = item.caption || "ذكرى جميلة";
+    stage.append(img);
+  } else {
+    const video = document.createElement("video");
+    video.src = item.url;
+    video.controls = true;
+    video.autoplay = true;
+    video.playsInline = true;
+    video.preload = "auto";
+    stage.append(video);
+  }
+
+  caption.textContent = item.caption || "ذكرى جميلة ♡";
+}
+
+function moveRokaViewer(direction) {
+  if (!rokaViewerItems.length) return;
+  rokaViewerIndex =
+    (rokaViewerIndex + direction + rokaViewerItems.length) %
+    rokaViewerItems.length;
+  renderRokaViewerItem();
+}
+
+function closeRokaViewer() {
+  const viewer = document.getElementById("rokaMediaViewer");
+  if (!viewer) return;
+
+  const stage = document.getElementById("rokaViewerStage");
+  const video = stage.querySelector("video");
+  if (video) {
+    video.pause();
+    video.removeAttribute("src");
+    video.load();
+  }
+
+  stage.replaceChildren();
+  viewer.hidden = true;
+  document.body.style.overflow = "";
+}
+
 async function load() {
   let data = { items: [] };
 
@@ -223,31 +367,72 @@ async function load() {
     document.getElementById("welcome").textContent = data.welcome;
   }
 
+  setupRokaViewer();
+
   const gallery = document.getElementById("galleryGrid");
   gallery.innerHTML = "";
 
-  data.items.filter(x => x.type === "photo" && x.url).forEach((x, i) => {
-    gallery.append(makePhoto(x.url, x.caption || "ذكرى جميلة", i));
-  });
+  const allPhotos = [
+    ...data.items
+      .filter(x => x.type === "photo" && x.url)
+      .map(x => ({ url: x.url, caption: x.caption || "ذكرى جميلة" })),
+    ...photos.map(photo => ({ url: photo[0], caption: photo[1] }))
+  ];
 
-  photos.forEach((photo, i) => {
-    gallery.append(makePhoto(photo[0], photo[1], i));
+  allPhotos.forEach((photo, i) => {
+    const card = makePhoto(photo.url, photo.caption, i);
+    card.classList.add("roka-clickable-media");
+    card.tabIndex = 0;
+    card.setAttribute("role", "button");
+    card.setAttribute("aria-label", "فتح الصورة: " + photo.caption);
+
+    card.addEventListener("click", () => {
+      openRokaViewer("photo", i, allPhotos);
+    });
+    card.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openRokaViewer("photo", i, allPhotos);
+      }
+    });
+
+    gallery.append(card);
   });
 
   const videoGrid = document.getElementById("videoGrid");
   if (videoGrid) {
     videoGrid.innerHTML = "";
-    videos.forEach(([url, caption]) => {
+
+    const allVideos = videos.map(([url, caption]) => ({ url, caption }));
+
+    allVideos.forEach((item, i) => {
       const card = document.createElement("article");
-      card.className = "video-card";
+      card.className = "video-card roka-clickable-media";
+      card.tabIndex = 0;
+      card.setAttribute("role", "button");
+      card.setAttribute("aria-label", "تشغيل الفيديو: " + item.caption);
+
       const video = document.createElement("video");
-      video.src = url;
-      video.controls = true;
+      video.src = item.url;
+      video.muted = true;
       video.playsInline = true;
       video.preload = "metadata";
+      video.controls = false;
+
       const title = document.createElement("p");
-      title.textContent = caption;
+      title.textContent = item.caption;
+
       card.append(video, title);
+      card.addEventListener("click", () => {
+        openRokaViewer("video", i, allVideos);
+      });
+      card.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          openRokaViewer("video", i, allVideos);
+        }
+      });
+
       videoGrid.append(card);
     });
   }
