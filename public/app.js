@@ -10,21 +10,17 @@ const photos = [
   ["/images/whatsapp-new/IMG-20261203-WA0069.jpg","أوقات حلوة تستاهل تتصور."],
   ["/images/whatsapp-new/IMG-20261203-WA0073.jpg","كل تفصيلة ليها مكانة."],
   ["/images/whatsapp-new/IMG-20261203-WA0077.jpg","صورة وراها ألف إحساس."],
-  ["/images/whatsapp-new/IMG-20261203-WA0068.jpg","والحكاية لسه مكملة ♡"],
+  ["/images/whatsapp-new/IMG-20261203-WA0068.jpg","والحكاية لسه مكملة ♡"]
   ["/images/whatsapp-20261217/IMG-20261217-WA0022.jpg","ذكرى جديدة من حكايتنا ❤️"],
   ["/images/whatsapp-20261217/IMG-20261217-WA0023.jpg","تفصيلة حلوة مبتتنسيش ♡"],
   ["/images/whatsapp-20261217/IMG-20261217-WA0024.jpg","أجمل اللحظات مع بعض."],
   ["/images/whatsapp-20261217/IMG-20261217-WA0067.jpg","وذكرياتنا لسه بتكمل ❤️"],
-  ["/images/whatsapp-20261230/IMG-20261229-WA0082.jpg","ذكرى جديدة ❤️"],
-  ["/images/whatsapp-20261230/IMG-20261230-WA0001.jpg","تفصيلة حلوة ♡"],
-  ["/images/whatsapp-20261230/IMG-20261230-WA0003.jpg","لحظة من حكايتنا."],
-  ["/images/whatsapp-20261230/IMG-20261230-WA0009.jpg","والذكريات مكملة ❤️"],
 ];
 
 const videos = [
   ["/videos/whatsapp-new/VID-20261203-WA0035.mp4","ذكرى جميلة ♡"],
   ["/videos/whatsapp-new/VID-20261203-WA0082.mp4","لحظة من حكايتنا ❤️"],
-  ["/videos/whatsapp-new/VID-20261203-WA0081.mp4","فيديو من ذكرياتنا."],
+  ["/videos/whatsapp-new/VID-20261203-WA0081.mp4","فيديو من ذكرياتنا."]
   ["/videos/whatsapp-20261217/VID-20261217-WA0053.mp4","لحظة حلوة من أيامنا ♡"],
   ["/videos/whatsapp-20261217/VID-20261217-WA0054.mp4","ذكرى غالية علينا ❤️"],
   ["/videos/whatsapp-20261217/VID-20261217-WA0055.mp4","تفاصيل حكايتنا."],
@@ -40,8 +36,6 @@ const videos = [
   ["/videos/whatsapp-20261217/VID-20261217-WA0065.mp4","والحكاية مكملة ❤️"],
   ["/videos/whatsapp-20261217/VID-20261217-WA0066.mp4","لحظة من حكايتنا."],
   ["/videos/whatsapp-20261217/VID-20261217-WA0068.mp4","أجمل الذكريات ♡"],
-  ["/videos/whatsapp-20261230/VID-20261230-WA0016.mp4","لحظة جديدة من حكايتنا ♡"],
-  ["/videos/whatsapp-20261230/VID-20261230-WA0017.mp4","ذكرى تستاهل تتعاد ❤️"],
 ];
 
 const quotes = [
@@ -554,6 +548,51 @@ document.addEventListener("DOMContentLoaded", () => {
     get("birthdayMinutes").textContent = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, "0");
     get("birthdaySeconds").textContent = String(totalSeconds % 60).padStart(2, "0");
   }
+
+
+  // ROKA APOLOGY POPUP
+  const apologyPopup = document.getElementById("welcomeApology");
+  const apologyText = document.getElementById("welcomeApologyText");
+  const apologyMessages = [
+    "أنا عارف إنك زعلانة مني، ومش هقولك متزعليش... بس هقولك إن زعلك فارق معايا، وعايز أصلّح اللي حصل ❤️",
+    "يمكن معرفتش أعبّرلك صح عن قد إيه إنتِ غالية عندي، بس أنا آسف على كل لحظة ضايقتك فيها. 💗",
+    "مش داخل أبرر لنفسي، أنا داخل أقولك حقك عليا، ونفسي أسمعك وأفهم إيه اللي وجعك. 🥺",
+    "لو كان بإيدي أرجع أي لحظة زعلتك فيها وأتصرف أحسن، كنت عملت كده من غير تردد. 🌷",
+    "عارف إن كلمة آسف مش بتمسح الزعل، بس أتمنى تشوفي إني فعلًا عايز أصلّح غلطتي. ❤️",
+    "إنتِ مش مطالبة تبتسمي دلوقتي، خدي وقتك... بس متنسيش إن في حد نفسه يشوفك مبسوطة. 💞",
+    "كل اللي نفسي فيه إننا نتكلم بهدوء، أسمعك للآخر، وأفهم إزاي أكون أحسن معاكي. 💌",
+    "أنا مقدّر زعلك ومش هقلل منه، وحقك عليا لو حسستك في أي وقت إن مشاعرك مش مهمة. 💗",
+    "مش عايز أكسب نقاش وأخسرك زعلانة، عايز نفهم بعض ونحل اللي بينا سوا. 🌸",
+    "صباحك أو يومك يستاهل يبدأ بحاجة حلوة... وأتمنى رسالتي تكون بداية صلح بينا. ❤️",
+    "يمكن الكلام كتير، بس قصدي بسيط: أنا آسف، وإنتِ تستاهلي مني اهتمام وتقدير أكتر. 🥹",
+    "يا صاحبة أجمل حكاية، نفسي الصفحة دي تبدأ باعتذار صادق وابتسامة من قلبك. 💗"
+  ];
+
+  function showRandomApology() {
+    let previous = -1;
+    try {
+      previous = Number(localStorage.getItem("roka-apology-last"));
+    } catch (error) {}
+
+    let next = Math.floor(Math.random() * apologyMessages.length);
+    if (apologyMessages.length > 1 && next === previous) {
+      next = (next + 1 + Math.floor(Math.random() * (apologyMessages.length - 1))) % apologyMessages.length;
+    }
+
+    apologyText.textContent = apologyMessages[next];
+
+    try {
+      localStorage.setItem("roka-apology-last", String(next));
+    } catch (error) {}
+  }
+
+  showRandomApology();
+
+  document.getElementById("anotherApology")?.addEventListener("click", showRandomApology);
+
+  document.getElementById("closeApology")?.addEventListener("click", () => {
+    apologyPopup.hidden = true;
+  });
 
   updateBirthday();
   setInterval(updateBirthday, 1000);
