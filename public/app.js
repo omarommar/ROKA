@@ -371,49 +371,75 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
 
-  // ROKA APOLOGY POPUP
-  const apologyPopup = document.getElementById("welcomeApology");
-  const apologyText = document.getElementById("welcomeApologyText");
-  const apologyMessages = [
-    "أنا عارف إنك زعلانة مني، ومش هقولك متزعليش... بس هقولك إن زعلك فارق معايا، وعايز أصلّح اللي حصل ❤️",
-    "يمكن معرفتش أعبّرلك صح عن قد إيه إنتِ غالية عندي، بس أنا آسف على كل لحظة ضايقتك فيها. 💗",
-    "مش داخل أبرر لنفسي، أنا داخل أقولك حقك عليا، ونفسي أسمعك وأفهم إيه اللي وجعك. 🥺",
-    "لو كان بإيدي أرجع أي لحظة زعلتك فيها وأتصرف أحسن، كنت عملت كده من غير تردد. 🌷",
-    "عارف إن كلمة آسف مش بتمسح الزعل، بس أتمنى تشوفي إني فعلًا عايز أصلّح غلطتي. ❤️",
-    "إنتِ مش مطالبة تبتسمي دلوقتي، خدي وقتك... بس متنسيش إن في حد نفسه يشوفك مبسوطة. 💞",
-    "كل اللي نفسي فيه إننا نتكلم بهدوء، أسمعك للآخر، وأفهم إزاي أكون أحسن معاكي. 💌",
-    "أنا مقدّر زعلك ومش هقلل منه، وحقك عليا لو حسستك في أي وقت إن مشاعرك مش مهمة. 💗",
-    "مش عايز أكسب نقاش وأخسرك زعلانة، عايز نفهم بعض ونحل اللي بينا سوا. 🌸",
-    "صباحك أو يومك يستاهل يبدأ بحاجة حلوة... وأتمنى رسالتي تكون بداية صلح بينا. ❤️",
-    "يمكن الكلام كتير، بس قصدي بسيط: أنا آسف، وإنتِ تستاهلي مني اهتمام وتقدير أكتر. 🥹",
-    "يا صاحبة أجمل حكاية، نفسي الصفحة دي تبدأ باعتذار صادق وابتسامة من قلبك. 💗"
-  ];
+  // ROKA YEAR-END PHOTO INTRO
+  const apologyPopup = get("welcomeApology");
+  const introImage = get("yearIntroImage");
+  const introCaption = get("yearIntroCaption");
+  const introFinal = get("yearIntroFinal");
+  const closeIntro = get("closeApology");
+  const introStorageKey = "roka-year-end-start";
+  const introDuration = 4 * 24 * 60 * 60 * 1000;
+  let introTimer = null;
 
-  function showRandomApology() {
-    let previous = -1;
+  function getYearIntroStart() {
     try {
-      previous = Number(localStorage.getItem("roka-apology-last"));
-    } catch (error) {}
-
-    let next = Math.floor(Math.random() * apologyMessages.length);
-    if (apologyMessages.length > 1 && next === previous) {
-      next = (next + 1 + Math.floor(Math.random() * (apologyMessages.length - 1))) % apologyMessages.length;
+      let start = Number(localStorage.getItem(introStorageKey));
+      if (!start || !Number.isFinite(start)) {
+        start = Date.now();
+        localStorage.setItem(introStorageKey, String(start));
+      }
+      return start;
+    } catch (error) {
+      return Date.now();
     }
-
-    apologyText.textContent = apologyMessages[next];
-
-    try {
-      localStorage.setItem("roka-apology-last", String(next));
-    } catch (error) {}
   }
 
-  showRandomApology();
+  const introStart = getYearIntroStart();
+  const introActive = Date.now() - introStart < introDuration;
 
-  document.getElementById("anotherApology")?.addEventListener("click", showRandomApology);
+  if (apologyPopup) {
+    if (!introActive || !Array.isArray(photos) || photos.length === 0) {
+      apologyPopup.hidden = true;
+    } else {
+      let photoIndex = 0;
 
-  document.getElementById("closeApology")?.addEventListener("click", () => {
-    apologyPopup.hidden = true;
-  });
+      function showIntroPhoto() {
+        const photo = photos[photoIndex];
+        introImage.src = photo[0];
+        introImage.alt = photo[1] || "ذكرى جميلة";
+        introCaption.textContent = photo[1] || "";
+        introImage.classList.remove("year-photo-show");
+        void introImage.offsetWidth;
+        introImage.classList.add("year-photo-show");
+      }
+
+      function showIntroFinal() {
+        introImage.hidden = true;
+        introCaption.hidden = true;
+        introFinal.hidden = false;
+        introFinal.classList.add("year-final-show");
+      }
+
+      showIntroPhoto();
+
+      function nextIntroPhoto() {
+        photoIndex++;
+        if (photoIndex >= photos.length) {
+          showIntroFinal();
+          return;
+        }
+        showIntroPhoto();
+        introTimer = setTimeout(nextIntroPhoto, 2200);
+      }
+
+      introTimer = setTimeout(nextIntroPhoto, 2200);
+    }
+
+    closeIntro?.addEventListener("click", () => {
+      if (introTimer) clearTimeout(introTimer);
+      apologyPopup.hidden = true;
+    });
+  }
 
   updateBirthday();
   setInterval(updateBirthday, 1000);
