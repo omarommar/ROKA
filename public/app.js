@@ -10,13 +10,19 @@ const photos = [
   ["/images/whatsapp-new/IMG-20261203-WA0069.jpg","أوقات حلوة تستاهل تتصور."],
   ["/images/whatsapp-new/IMG-20261203-WA0073.jpg","كل تفصيلة ليها مكانة."],
   ["/images/whatsapp-new/IMG-20261203-WA0077.jpg","صورة وراها ألف إحساس."],
-  ["/images/whatsapp-new/IMG-20261203-WA0068.jpg","والحكاية لسه مكملة ♡"]
+  ["/images/whatsapp-new/IMG-20261203-WA0068.jpg","والحكاية لسه مكملة ♡"],
+  ["/images/whatsapp-20261230/IMG-20261230-WA0012.jpg","ذكرى جديدة ❤️"],
+  ["/images/whatsapp-20261230/IMG-20261230-WA0013.jpg","تفصيلة حلوة ♡"],
+  ["/images/whatsapp-20261230/IMG-20261230-WA0014.jpg","لحظة من حكايتنا."],
+  ["/images/whatsapp-20261230/IMG-20261230-WA0015.jpg","والذكريات مكملة ❤️"]
 ];
 
 const videos = [
   ["/videos/whatsapp-new/VID-20261203-WA0035.mp4","ذكرى جميلة ♡"],
   ["/videos/whatsapp-new/VID-20261203-WA0082.mp4","لحظة من حكايتنا ❤️"],
-  ["/videos/whatsapp-new/VID-20261203-WA0081.mp4","فيديو من ذكرياتنا."]
+  ["/videos/whatsapp-new/VID-20261203-WA0081.mp4","فيديو من ذكرياتنا."],
+  ["/videos/whatsapp-20261230/VID-20261230-WA0016.mp4","لحظة جديدة من حكايتنا ♡"],
+  ["/videos/whatsapp-20261230/VID-20261230-WA0017.mp4","ذكرى تستاهل تتعاد ❤️"]
 ];
 
 const quotes = [
